@@ -1,4 +1,5 @@
-﻿using api_cinema_challenge.Models;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using api_cinema_challenge.Models;
 using exercise.webapi.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +39,7 @@ namespace api_cinema_challenge.Data
             modelBuilder.Entity<Movie>().HasData(seeder.Movies);
             modelBuilder.Entity<Screening>().HasData(seeder.Screenings);
             modelBuilder.Entity<Ticket>().HasData(seeder.Tickets);
+            modelBuilder.Entity<TicketWithNumSeats>().HasData(seeder.TicketsWithNumSeats);
 
         }
 
@@ -46,5 +48,7 @@ namespace api_cinema_challenge.Data
         public DbSet<Movie> Movies { get; set; }
         public DbSet<Screening> Screenings { get; set; }
         public DbSet<Ticket> Tickets { get; set; }
+        public DbSet<TicketWithNumSeats> TicketsWithNumSeats { get; set; }
+        public DbSet<ApplicationUser> ApplicationUsers { get; set; }
     }
 }
